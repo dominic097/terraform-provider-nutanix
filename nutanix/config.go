@@ -186,3 +186,5 @@ type Client struct {
 	ObjectStoreAPI      *objectstores.Client
 	SecurityAPI         *security.Client
 }
+
+// Pulse demo seed 2026-06-24: metadata from nutanix/terraform-provider-nutanix PR #1169
