@@ -1,0 +1,97 @@
+{
+  "author": {
+    "id": "U_kgDODYlVwg",
+    "is_bot": false,
+    "login": "sasikanthmasini",
+    "name": ""
+  },
+  "baseRefName": "master",
+  "body": "## Summary\r\n\r\nThis PR adds support for the Nutanix NDB onboarding workflow through a new `nutanix_ndb_onboarding` resource. The resource helps onboard Prism Element clusters into NDB and supports optional full onboarding steps including NDB configuration, storage selection, network configuration, and setup execution.\r\n\r\n## Changes\r\n\r\n- Added `nutanix_ndb_onboarding` resource.\r\n- Added support for Prism Central and Prism Element onboarding inputs.\r\n- Added helper APIs for NDB onboarding workflow operations.\r\n- Added examples for NDB onboarding and PE step-2 validation.\r\n- Updated README resource listing.\r\n\r\n## Testing\r\n\r\nManual Test :\r\n```\r\n`Apply complete! Resources: 1 added0 Apply complete! Resources: 1 a:\r\n\r\nonboarding_available_options = {\r\n  \"dns_servers\" = tolist([\r\n    \"10.40.64.15\",\r\n    \"10.40.64.16\",\r\n  ])\r\n  \"network_names\" = tolist([])\r\n  \"ntp_servers\" = tolist([])\r\n  \"storage_containers\" = tolist([\r\n    \"SelfServiceContainer\",\r\n    \"default-container-67414887805884\",\r\n  ])\r\n}\r\nonboarding_effective_values = {\r\n  \"cluster_id\" = \"b4bdba4d-07b6-4d2e-9215-2ab51967af80\"\r\n  \"effective_dns_servers\" = tolist([\r\n    \"10.40.64.15\",\r\n    \"10.40.64.16\",\r\n  ])\r\nsasikanth.masini@C39962346T onboarding % \u2502 Warning: Disabled Provs: prism_central, karbon, foun\r\ndation, foundation_central. Please pr\r\n\u2502 Warning: Disabled Providers: prism_central, karbon, foundati, foundation_central. Please provide required fields in provider configuration to enable them. Refer docs.\r\n\u2502 \r\n\u2502   with provider[istry.terraform.io/nutanix/nutanix\"],\r\n\u2502   on main.tf line 9, in ovider \"nutanix\":\r\n\u2502    9: provider \"nutanix\" {\r\n\u2502 \r\n\u2502 (and onesimilar warning elsewhere)\r\n\u2575\r\n\r\nApply complete! Resources: 1 added0 Apply complete! Resources: 1 a:\r\n\r\nonboarding_available_options = {\r\n  \"dns_servers\" = tolist([\r\n    \"10.40.64.15\",\r\n    \"10.40.64.16\",\r\n  ])\r\n  \"network_names\" = tolist([])\r\n  \"ntp_servers\" = tolist([])\r\n  \"storage_containers\" = tolist([\r\n    \"SelfServiceContainer\",\r\n    \"default-container-67414887805884\",\r\n  ])\r\n}\r\nonboarding_effective_values = {\r\n  \"cluster_id\" = \"b4bdba4d-07b6-4d2e-9215-2ab51967af80\"\r\n  \"effective_dns_servers\" = tolist([\r\n    \"10.40.64.15\",\r\n    \"10.40.64.16\",\r\n  ])\r\n  \"effective_network_name\" = \"\"\r\n  \"effective_ntp_servers\" = tolist([\r\n    \"pool.ntp.org\",\r\n  ])\r\n  \"effective_storage_containzsh: command not found: \u2502\r\nsasikanth.masini@C39962346T onboarding % \u2502 Warning: Disabled Providers: prism_central, karbon, \r\nfoundati, foundation_central. Please provide required fields in provider configuration to enabl\r\ne them. Refer docs.\r\n\u2502 \r\n\u2502   with provider[istry.terraform.io/nutanix/nutanix\"],\r\n\u2502   on main.tf line 9, in ovider \"nutanix\":\r\n\u2502    9: provider \"nutanix\" {\r\n\u2502 \r\n\u2502 (and onesimilar warning elsewhere)\r\n\u2575\r\n\r\nApply complete! Resources: 1 added0 Apply complete! Resources: 1 a:\r\n\r\nonboarding_available_options = {\r\n  \"dns_servers\" = tolist([\r\n    \"10.40.64.15\",\r\n    \"10.40.64.16\",\r\n  ])\r\n  \"network_names\" = tolist([])\r\n  \"ntp_servers\" = tolist([])\r\n  \"storage_containers\" = tolist([\r\n    \"SelfServiceContainer\",\r\n    \"default-container-67414887805884\",\r\n  ])\r\n}\r\nonboarding_effective_values = {\r\n  \"cluster_id\" = \"b4bdba4d-07b6-4d2e-9215-2ab51967af80\"\r\n  \"effective_dns_servers\" = tolist([\r\n    \"10.40.64.15\",\r\n    \"10.40.64.16\",\r\n  ])\r\n  \"effective_network_name\" = \"\"\r\n  \"effective_ntp_servers\" = tolist([\r\n    \"pool.ntp.org\",\r\n  ])\r\n  \"effective_storage_container\" = \"default-container-67414887805884\"\r\n}^C%                                                                                           \r\nsasikanth.masini@C39962346T onboarding % \r\nsasikanth.masini@C39962346T onboarding % `\r\n```\r\n\r\n\r\n\r\n\r\n\r\n\r\nManual validation: \r\n==============\r\n\r\n**1. Full onboarding without Prism Central**\r\n=================================\r\n\r\n```\r\nTerraform workspace:\r\nfull-no-pc\r\n\r\nTerraform command:\r\nterraform apply -replace=nutanix_ndb_onboarding.wizard -var-file=terraform.tfvars\r\n\r\nTerraform result:\r\nApply complete. Resources: 1 added, 0 changed, 1 destroyed.\r\n```\r\n\r\n\r\nmain.tf relevant config:\r\n```\r\nresource \"nutanix_ndb_onboarding\" \"wizard\" {\r\n  enable_full_onboarding = true\r\n  selection_mode         = \"auto\"\r\n\r\n  dynamic \"prism_central_info\" {\r\n    for_each = var.pc_ip != \"\" ? [1] : []\r\n    content {\r\n      ip_address = var.pc_ip\r\n      username   = var.pc_username\r\n      password   = var.pc_password\r\n    }\r\n  }\r\n\r\n  prism_element_info {\r\n    name       = var.pe_name\r\n    cluster_ip = var.pe_cluster_ip\r\n    username   = var.pe_username\r\n    password   = var.pe_password\r\n  }\r\n\r\n  ndb_config {\r\n    dns_servers = var.dns_servers\r\n    ntp_servers = var.ntp_servers\r\n    timezone    = \"UTC\"\r\n  }\r\n\r\n  storage {\r\n    container_name = var.storage_container\r\n  }\r\n\r\n  network_details {\r\n    skip = true\r\n  }\r\n\r\n  setup {\r\n    trigger         = true\r\n    timeout_minutes = 120\r\n  }\r\n}\r\n```\r\n\r\nterraform.tfvars used:\r\n```\r\nndb_endpoint      = \"10.102.129.45:8443\"\r\nndb_username      = \"admin\"\r\nndb_password      = \"<redacted>\"\r\npe_name           = \"auto_cluster_nested_6a18296f360236894a0a17d9\"\r\npe_cluster_ip     = \"10.102.144.113\"\r\npe_username       = \"admin\"\r\npe_password       = \"<redacted>\"\r\npc_ip             = \"\"\r\npc_username       = \"\"\r\npc_password       = \"\"\r\nstorage_container = \"SelfServiceContainer\"\r\ndns_servers       = [\"10.22.64.16\", \"10.40.64.16\"]\r\nntp_servers       = [\"pool.ntp.org\"]\r\n```\r\n\r\nTerraform output:\r\n```\r\n{\r\n  \"cluster_id\": \"8a09108e-793d-41dc-aa0b-0da01c89ea0c\",\r\n  \"effective_dns_servers\": [\"10.22.64.16\", \"10.40.64.16\"],\r\n  \"effective_network_name\": \"\",\r\n  \"effective_ntp_servers\": [\"pool.ntp.org\"],\r\n  \"effective_storage_container\": \"SelfServiceContainer\"\r\n}\r\n```\r\n\r\nAvailable options output:\r\n```\r\n{\r\n  \"dns_servers\": [\"10.22.64.16\", \"10.40.64.16\"],\r\n  \"network_names\": [],\r\n  \"ntp_servers\": [],\r\n  \"storage_containers\": [\r\n    \"SelfServiceContainer\",\r\n    \"default-container-13857931908599\"\r\n  ]\r\n}\r\n\r\n```\r\nNDB API validation:\r\n```\r\nGET /era/v0.9/clusters returned HTTP 200.\r\n\r\nVerified PE cluster:\r\n- ID: 8a09108e-793d-41dc-aa0b-0da01c89ea0c\r\n- Name: auto_cluster_nested_6a18296f360236894a0a17d9\r\n- IP: 10.102.144.113\r\n- Status: UP\r\n- Cloud type: NTNX\r\n- Hypervisor type: AHV\r\n- managementServerInfo: null, expected because PC was not provided\r\n- ERA_STORAGE_CONTAINER: SelfServiceContainer\r\n\r\nGET /era/v0.9/config/era-server:\r\n- DNS: 10.22.64.16, 10.40.64.16\r\n- NTP: pool.ntp.org\r\n- Timezone: UTC\r\n\r\nGET /era/v0.9/clusters/i/<cluster_id>/storage-containers:\r\n- SelfServiceContainer is listed and available.\r\n\r\nGET /era/v0.9/resources/networks?detailed=true:\r\n- Returned empty list, so network selection was skipped/not validated in this environment.\r\n\r\n```\r\n\r\nFinal Conclusion :\r\n\r\n**Result: Passed**\r\n\r\n`Full onboarding without Prism Central completed successfully. PE registration, DNS/NTP configuration, storage container selection, and setup completed. \r\n`\r\n",
+  "createdAt": "2026-05-19T05:28:25Z",
+  "files": [
+    {
+      "additions": 2,
+      "changeType": "MODIFIED",
+      "deletions": 0,
+      "path": "README.md"
+    },
+    {
+      "additions": 14,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "examples/ndb/onboarding/README.md"
+    },
+    {
+      "additions": 145,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "examples/ndb/onboarding/main.tf"
+    },
+    {
+      "additions": 183,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "examples/ndb/onboarding/ndb_readiness_check.py"
+    },
+    {
+      "additions": 51,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "examples/ndb/pe-step2-validation/main.tf"
+    },
+    {
+      "additions": 38,
+      "changeType": "MODIFIED",
+      "deletions": 0,
+      "path": "nutanix/client/client.go"
+    },
+    {
+      "additions": 1,
+      "changeType": "MODIFIED",
+      "deletions": 0,
+      "path": "nutanix/provider/provider.go"
+    },
+    {
+      "additions": 131,
+      "changeType": "MODIFIED",
+      "deletions": 0,
+      "path": "nutanix/sdks/v3/era/era_service.go"
+    },
+    {
+      "additions": 57,
+      "changeType": "MODIFIED",
+      "deletions": 1,
+      "path": "nutanix/sdks/v3/era/era_structs.go"
+    },
+    {
+      "additions": 127,
+      "changeType": "MODIFIED",
+      "deletions": 20,
+      "path": "nutanix/services/ndb/resource_nutanix_ndb_cluster.go"
+    },
+    {
+      "additions": 88,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/services/ndb/resource_nutanix_ndb_cluster_unit_test.go"
+    },
+    {
+      "additions": 1204,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/services/ndb/resource_nutanix_ndb_onboarding.go"
+    },
+    {
+      "additions": 219,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/services/ndb/resource_nutanix_ndb_onboarding_test.go"
+    }
+  ],
+  "headRefName": "NDB-Onboarding",
+  "labels": [],
+  "number": 1171,
+  "title": "NDB onboarding resource to provide PC, PE , DNS, storage Network and onboard a fresh NDB",
+  "updatedAt": "2026-06-22T12:14:04Z",
+  "url": "https://github.com/nutanix/terraform-provider-nutanix/pull/1171"
+}

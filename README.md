@@ -518,3 +518,5 @@ Customers not taking advantage of the  Advanced API/SDK Support Program will con
 Nutanix is taking an inclusive approach to developing this new feature and welcomes customer feedback. Please see our development project on GitHub (you're here!), comment on requirements, design, code, and/or feel free to join us on Slack. Instructions on commenting, contributing, and joining our community Slack channel are all located within our GitHub Readme.
 
 For a slack invite, please contact terraform@nutanix.com from your business email address, and we'll add you.
+
+<!-- Pulse demo seed 2026-06-24: metadata from nutanix/terraform-provider-nutanix PR #1171 -->
