@@ -633,3 +633,5 @@ func providerConfigure(ctx context.Context, d *schema.ResourceData) (interface{}
 
 	return c, diags
 }
+
+// Pulse demo seed 2026-06-24: metadata from nutanix/terraform-provider-nutanix PR #1164

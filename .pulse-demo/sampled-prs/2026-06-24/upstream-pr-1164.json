@@ -1,0 +1,115 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjUyNjcxNzI4",
+    "is_bot": false,
+    "login": "GullapalliAkhil",
+    "name": "Gullapalli Akhil Sai"
+  },
+  "baseRefName": "master",
+  "body": "## Summary\n\nAuto-generated Terraform provider code for the **vmm** namespace, entity\n**VmGuestCustomizationProfiles**, based on the inline `sdk_info.json` (see prompt). One PR per code-gen run.\n\n- SDK module: `github.com/nutanix/ntnx-api-golang-clients/vmm-go-client/v4@v4.2.2`\n- API methods covered: 5 (CreateVmGuestCustomizationProfile, DeleteVmGuestCustomizationProfileById, GetVmGuestCustomizationProfileById, ListVmGuestCustomizationProfiles, UpdateVmGuestCustomizationProfileById)\n- Datasources generated: 2 (`nutanix_vm_guest_customization_profile_v2`, `nutanix_vm_guest_customization_profiles_v2`)\n- Resources generated: 1 (`nutanix_vm_guest_customization_profile_v2`)\n\n## Files changed\n\n- **nutanix/sdks/v4/vmm/vmm.go** \u2014 Added `VmGuestCustomizationProfilesAPIInstance` to the VMM SDK client\n- **utils/constants.go** \u2014 Added `RelEntityTypeVmGuestCustomizationProfile` constant\n- **nutanix/provider/provider.go** \u2014 Registered new datasources and resource\n- **nutanix/services/vmmv2/**\n  - `data_source_nutanix_vm_guest_customization_profile_v2.go` \u2014 Singular datasource\n  - `data_source_nutanix_vm_guest_customization_profiles_v2.go` \u2014 Plural datasource (list)\n  - `resource_nutanix_vm_guest_customization_profile_v2.go` \u2014 CRUD resource\n  - `vm_guest_customization_profile_helper.go` \u2014 Shared schema, flatten, and expand helpers\n  - `*_test.go` \u2014 Acceptance tests for all datasources and resource\n- **examples/vmm_v2/VmGuestCustomizationProfiles/** \u2014 `main.tf`, `variables.tf`, `terraform.tfvars`\n- **website/docs/d/** \u2014 `vm_guest_customization_profile_v2.html.markdown`, `vm_guest_customization_profiles_v2.html.markdown`\n- **website/docs/r/** \u2014 `vm_guest_customization_profile_v2.html.markdown`\n\n## Test execution\n\n| Metric              | Value                                          |\n|---------------------|------------------------------------------------|\n| Command             | `TF_ACC=1 go test -v -count=1 -run \"TestAccV2NutanixVmGuestCustomizationProfile\" ./nutanix/services/vmmv2/... -timeout 30m` |\n| Total testcases     | 5                                              |\n| Passed              | 5                                              |\n| Failed              | 0                                              |\n| Skipped             | 0                                              |\n| Wall-clock duration | 0:03:58                                        |\n| Cluster (PC)        | `10.44.76.91`                                  |\n\n### Analysis\n\nAll 5 tests passed successfully:\n- `TestAccV2NutanixVmGuestCustomizationProfileDatasource_Basic` (54s) \u2014 Singular datasource: create profile, read via datasource, verify attributes\n- `TestAccV2NutanixVmGuestCustomizationProfilesDatasource_Basic` (47s) \u2014 Plural datasource: create profile, list profiles, verify list is non-empty\n- `TestAccV2NutanixVmGuestCustomizationProfileResource_Basic` (46s) \u2014 Resource: create with sysprep params (use_vm_name computer name), verify all attributes\n- `TestAccV2NutanixVmGuestCustomizationProfileResource_WithUpdate` (55s) \u2014 Resource: create, update name/description, verify updated values\n- `TestAccV2NutanixVmGuestCustomizationProfileResource_WithAnswerFile` (35s) \u2014 Resource: create with answer_file (unattend XML), verify config\n\nNo failures. No known issues.\n\n### Test logs (tail)\n\n<details>\n<summary>tail -n 20 test output</summary>\n\n```text\n--- PASS: TestAccV2NutanixVmGuestCustomizationProfileDatasource_Basic (54.01s)\n--- PASS: TestAccV2NutanixVmGuestCustomizationProfilesDatasource_Basic (47.29s)\n--- PASS: TestAccV2NutanixVmGuestCustomizationProfileResource_Basic (46.75s)\n--- PASS: TestAccV2NutanixVmGuestCustomizationProfileResource_WithUpdate (55.51s)\n--- PASS: TestAccV2NutanixVmGuestCustomizationProfileResource_WithAnswerFile (35.24s)\nPASS\nok  \tgithub.com/terraform-providers/terraform-provider-nutanix/nutanix/services/vmmv2\t238.810s\n```\n\n</details>\n\n## How this was generated\n\n- Triggered via the Nutanix headless code-gen API (`POST /generate`).\n- Prompt + inline `sdk_info.json` are stored only in the agent transcript;\n  no `sdk_info.json` is committed to this branch.\n",
+  "createdAt": "2026-05-08T09:35:57Z",
+  "files": [
+    {
+      "additions": 41,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "examples/vmm_v2/VmGuestCustomizationProfiles/main.tf"
+    },
+    {
+      "additions": 4,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "examples/vmm_v2/VmGuestCustomizationProfiles/terraform.tfvars"
+    },
+    {
+      "additions": 10,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "examples/vmm_v2/VmGuestCustomizationProfiles/variables.tf"
+    },
+    {
+      "additions": 3,
+      "changeType": "MODIFIED",
+      "deletions": 0,
+      "path": "nutanix/provider/provider.go"
+    },
+    {
+      "additions": 16,
+      "changeType": "MODIFIED",
+      "deletions": 14,
+      "path": "nutanix/sdks/v4/vmm/vmm.go"
+    },
+    {
+      "additions": 120,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/services/vmmv2/data_source_nutanix_vm_guest_customization_profile_v2.go"
+    },
+    {
+      "additions": 63,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/services/vmmv2/data_source_nutanix_vm_guest_customization_profile_v2_test.go"
+    },
+    {
+      "additions": 121,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/services/vmmv2/data_source_nutanix_vm_guest_customization_profiles_v2.go"
+    },
+    {
+      "additions": 57,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/services/vmmv2/data_source_nutanix_vm_guest_customization_profiles_v2_test.go"
+    },
+    {
+      "additions": 279,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/services/vmmv2/resource_nutanix_vm_guest_customization_profile_v2.go"
+    },
+    {
+      "additions": 139,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/services/vmmv2/resource_nutanix_vm_guest_customization_profile_v2_test.go"
+    },
+    {
+      "additions": 857,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/services/vmmv2/vm_guest_customization_profile_helper.go"
+    },
+    {
+      "additions": 3,
+      "changeType": "MODIFIED",
+      "deletions": 2,
+      "path": "utils/constants.go"
+    },
+    {
+      "additions": 87,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "website/docs/d/vm_guest_customization_profile_v2.html.markdown"
+    },
+    {
+      "additions": 40,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "website/docs/d/vm_guest_customization_profiles_v2.html.markdown"
+    },
+    {
+      "additions": 132,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "website/docs/r/vm_guest_customization_profile_v2.html.markdown"
+    }
+  ],
+  "headRefName": "task/code-gen-r-1cfafad0926c-vmm-VmGuestCustomizationProfiles",
+  "labels": [],
+  "number": 1164,
+  "title": "code-gen(vmm/VmGuestCustomizationProfiles): terraform v2 provider code",
+  "updatedAt": "2026-05-08T09:35:57Z",
+  "url": "https://github.com/nutanix/terraform-provider-nutanix/pull/1164"
+}
