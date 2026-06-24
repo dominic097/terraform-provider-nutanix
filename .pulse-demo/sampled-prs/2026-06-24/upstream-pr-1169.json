@@ -1,0 +1,109 @@
+{
+  "author": {
+    "id": "U_kgDOCIb_bA",
+    "is_bot": false,
+    "login": "abhinavbansal29",
+    "name": "Abhinav Bansal"
+  },
+  "baseRefName": "master",
+  "body": "## Summary\n\nAuto-generated Terraform provider code for the **cluster_management** namespace, entity\n**RsyslogServer**, based on the inline `sdk_info.json` (see prompt). One PR per code-gen run.\n\n- SDK module: `github.com/nutanix/ntnx-api-golang-clients/clustermgmt-go-client/v4@v4.2.2`  (read from `go.mod`)\n- API methods covered: `5`\n- Datasources generated: `2` (`nutanix_rsyslog_server_v2`, `nutanix_rsyslog_servers_v2`)\n- Resources generated:   `1` (`nutanix_rsyslog_server_v2`)\n\n## Files changed\n\n- **nutanix/sdks/v4/cluster_management/**\n  - `cluster_management.go` \u2014 New SDK client wrapper for ClustersServiceApi\n- **nutanix/services/cluster_managementv2/**\n  - `helpers.go` \u2014 Shared schema definitions, flatten/expand helpers\n  - `data_source_nutanix_rsyslog_server_v2.go` \u2014 Singular datasource (GetRsyslogServerById)\n  - `data_source_nutanix_rsyslog_servers_v2.go` \u2014 Plural datasource (ListRsyslogServersByClusterId)\n  - `resource_nutanix_rsyslog_server_v2.go` \u2014 Resource with full CRUD\n  - `main_test.go` \u2014 Test setup\n  - `resource_nutanix_rsyslog_server_v2_test.go` \u2014 Acceptance tests\n- **nutanix/config.go** \u2014 Added ClusterMgmtAPI client field\n- **nutanix/provider/provider.go** \u2014 Registered new datasources and resource\n- **examples/cluster_management_v2/RsyslogServer/**\n  - `main.tf`, `variables.tf`, `terraform.tfvars`\n- **website/docs/d/**\n  - `rsyslog_server_v2.html.markdown`, `rsyslog_servers_v2.html.markdown`\n- **website/docs/r/**\n  - `rsyslog_server_v2.html.markdown`\n\n## Test execution\n\n| Metric              | Value                                          |\n|---------------------|------------------------------------------------|\n| Command             | `TF_ACC=1 go test ./nutanix/services/cluster_managementv2 -v \"-run=TestAccV2NutanixRsyslogServer\" -timeout 500m` |\n| Total testcases     | `3`                                            |\n| Passed              | `3`                                            |\n| Failed              | `0`                                            |\n| Skipped             | `0`                                            |\n| Wall-clock duration | `0:00:22`                                      |\n| Cluster (PC)        | `10.44.76.93`                                  |\n\n### Analysis\n\nAll 3 tests passed:\n- `TestAccV2NutanixRsyslogServerResource_Basic` \u2014 PASS (10.53s): Creates, updates (port/protocol/IP/modules), and deletes an RSYSLOG server.\n- `TestAccV2NutanixRsyslogServerDatasource_Basic` \u2014 PASS (6.44s): Reads a singular RSYSLOG server datasource.\n- `TestAccV2NutanixRsyslogServersDatasource_Basic` \u2014 PASS (6.02s): Lists all RSYSLOG servers for a cluster.\n\n### Test logs (tail)\n\n<details>\n<summary>tail -n 500 test_logs.log</summary>\n\n```text\n2026/05/17 06:08:25 Setting up cluster_managementv2 tests\n=== RUN   TestAccV2NutanixRsyslogServerResource_Basic\n--- PASS: TestAccV2NutanixRsyslogServerResource_Basic (10.53s)\n=== RUN   TestAccV2NutanixRsyslogServerDatasource_Basic\n--- PASS: TestAccV2NutanixRsyslogServerDatasource_Basic (6.44s)\n=== RUN   TestAccV2NutanixRsyslogServersDatasource_Basic\n--- PASS: TestAccV2NutanixRsyslogServersDatasource_Basic (6.02s)\nPASS\ncoverage: 75.2% of statements\nok  \tgithub.com/terraform-providers/terraform-provider-nutanix/nutanix/services/cluster_managementv2\t21.851s\n```\n\n</details>\n\n## How this was generated\n\n- Triggered via the Nutanix headless code-gen API (`POST /generate`).\n- Prompt + inline `sdk_info.json` are stored only in the agent transcript;\n  no `sdk_info.json` is committed to this branch.\n",
+  "createdAt": "2026-05-17T06:10:43Z",
+  "files": [
+    {
+      "additions": 51,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "examples/cluster_management_v2/RsyslogServer/main.tf"
+    },
+    {
+      "additions": 4,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "examples/cluster_management_v2/RsyslogServer/terraform.tfvars"
+    },
+    {
+      "additions": 10,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "examples/cluster_management_v2/RsyslogServer/variables.tf"
+    },
+    {
+      "additions": 7,
+      "changeType": "MODIFIED",
+      "deletions": 0,
+      "path": "nutanix/config.go"
+    },
+    {
+      "additions": 4,
+      "changeType": "MODIFIED",
+      "deletions": 0,
+      "path": "nutanix/provider/provider.go"
+    },
+    {
+      "additions": 31,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/sdks/v4/cluster_management/cluster_management.go"
+    },
+    {
+      "additions": 120,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/services/cluster_managementv2/data_source_nutanix_rsyslog_server_v2.go"
+    },
+    {
+      "additions": 138,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/services/cluster_managementv2/data_source_nutanix_rsyslog_servers_v2.go"
+    },
+    {
+      "additions": 297,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/services/cluster_managementv2/helpers.go"
+    },
+    {
+      "additions": 39,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/services/cluster_managementv2/main_test.go"
+    },
+    {
+      "additions": 326,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/services/cluster_managementv2/resource_nutanix_rsyslog_server_v2.go"
+    },
+    {
+      "additions": 175,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/services/cluster_managementv2/resource_nutanix_rsyslog_server_v2_test.go"
+    },
+    {
+      "additions": 60,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "website/docs/d/rsyslog_server_v2.html.markdown"
+    },
+    {
+      "additions": 63,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "website/docs/d/rsyslog_servers_v2.html.markdown"
+    },
+    {
+      "additions": 82,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "website/docs/r/rsyslog_server_v2.html.markdown"
+    }
+  ],
+  "headRefName": "task/code-gen-r-c411b81e4543-cluster_management-RsyslogServer",
+  "labels": [],
+  "number": 1169,
+  "title": "code-gen(cluster_management/RsyslogServer): terraform v2 provider code",
+  "updatedAt": "2026-05-17T06:10:43Z",
+  "url": "https://github.com/nutanix/terraform-provider-nutanix/pull/1169"
+}
