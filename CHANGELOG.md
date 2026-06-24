@@ -1206,3 +1206,5 @@ All new features are v4 SDKs based.
 - Cleanup golint redundant nil check [\#44](https://github.com/nutanix/terraform-provider-nutanix/pull/44) ([gliptak](https://github.com/gliptak))
 - Add GoReportCard badge [\#43](https://github.com/nutanix/terraform-provider-nutanix/pull/43) ([gliptak](https://github.com/gliptak))
 - Add instructions for building project [\#42](https://github.com/nutanix/terraform-provider-nutanix/pull/42) ([marinsalinas](https://github.com/marinsalinas))
+
+<!-- Pulse demo seed 2026-06-24: metadata from nutanix/terraform-provider-nutanix PR #1168 -->

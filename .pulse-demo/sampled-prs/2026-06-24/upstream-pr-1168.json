@@ -1,0 +1,43 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjUyNjcxNzI4",
+    "is_bot": false,
+    "login": "GullapalliAkhil",
+    "name": "Gullapalli Akhil Sai"
+  },
+  "baseRefName": "master",
+  "body": "Fix:\r\n   NGT ISO INSERT eject should be a no-op if iso eject is already done as part of NGT installation, custom eject.\r\n   \r\n \r\n Tests:\r\nUpgrade scenario \u2014 Insert + NGT Installed \u2192 Destroy\r\n\r\nUser inserted NGT ISO, NGT got installed (which auto-ejects the ISO from the CD-ROM), then upgraded to the latest provider version, then runs terraform destroy.\r\ncdrom_ext_id becomes empty after Read (no GuestTools CD-ROM found on the VM).\r\nExpected: Delete returns a warning and skips the eject gracefully.\r\nUpgrade scenario \u2014 Insert + No Installation \u2192 Destroy\r\n\r\nUser inserted NGT ISO but never installed NGT (ISO is still mounted in the CD-ROM), then upgraded to the latest provider version, then runs terraform destroy.\r\ncdrom_ext_id gets populated from the VM's CD-ROM with iso_type == GUEST_TOOLS.\r\nExpected: Delete calls ejectCdromISO successfully and ejects the ISO.\r\nGreenfield \u2014 Insert + NGT Installed \u2192 Destroy\r\n\r\nFresh setup with latest provider. User inserts ISO, NGT installs (auto-ejects ISO), then runs terraform destroy.\r\ncdrom_ext_id is in state from Create (stale, but still valid CD-ROM device).\r\nExpected: EjectCdRomById API handles this as a no-op since the CD-ROM is already empty.\r\nGreenfield \u2014 Insert + No Installation \u2192 Destroy\r\n\r\nFresh setup with latest provider. User inserts ISO, does NOT install NGT, then runs terraform destroy.\r\ncdrom_ext_id is valid and ISO is still mounted.\r\nExpected: Delete calls ejectCdromISO and the API ejects the ISO successfully.\r\n",
+  "createdAt": "2026-05-14T19:33:17Z",
+  "files": [
+    {
+      "additions": 8,
+      "changeType": "MODIFIED",
+      "deletions": 0,
+      "path": "CHANGELOG.md"
+    },
+    {
+      "additions": 9,
+      "changeType": "MODIFIED",
+      "deletions": 31,
+      "path": "README.md"
+    },
+    {
+      "additions": 12,
+      "changeType": "MODIFIED",
+      "deletions": 3,
+      "path": "nutanix/services/vmmv2/resource_nutanix_ngt_insert_iso_v2.go"
+    },
+    {
+      "additions": 8,
+      "changeType": "MODIFIED",
+      "deletions": 30,
+      "path": "website/docs/index.html.markdown"
+    }
+  ],
+  "headRefName": "release/2.4.3",
+  "labels": [],
+  "number": 1168,
+  "title": "Release/2.4.3",
+  "updatedAt": "2026-05-21T17:40:47Z",
+  "url": "https://github.com/nutanix/terraform-provider-nutanix/pull/1168"
+}
