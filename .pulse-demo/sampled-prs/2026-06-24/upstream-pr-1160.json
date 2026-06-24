@@ -1,0 +1,151 @@
+{
+  "author": {
+    "id": "U_kgDOCIb_bA",
+    "is_bot": false,
+    "login": "abhinavbansal29",
+    "name": "Abhinav Bansal"
+  },
+  "baseRefName": "master",
+  "body": "## Auto-generated Terraform Provider Code\n\n**Namespace:** volumes\n**Entity:** VolumeGroup\n\n### Datasources added\n- `nutanix_volume_group_metadata_v2` \u2014 GetVolumeGroupMetadataById\n- `nutanix_volume_group_stats_v2` \u2014 GetVolumeGroupStats\n- `nutanix_volume_group_category_associations_v2` \u2014 ListCategoryAssociationsByVolumeGroupId\n- `nutanix_volume_group_external_iscsi_attachments_v2` \u2014 ListExternalIscsiAttachmentsByVolumeGroupId\n- `nutanix_volume_group_vm_attachments_v2` \u2014 ListVmAttachmentsByVolumeGroupId\n\n### Resources added\n- `nutanix_volume_group_revert_v2` \u2014 RevertVolumeGroup\n\n### Tests\n- Acceptance tests added for all new datasources and resources\n\n### Documentation\n- Website docs added for all new datasources and resources\n\n### Examples\n- Example configurations added in `examples/volumes_v2/VolumeGroup/`\n\nMade with [Cursor](https://cursor.com)",
+  "createdAt": "2026-05-06T09:19:31Z",
+  "files": [
+    {
+      "additions": 81,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "examples/volumes_v2/VolumeGroup/main.tf"
+    },
+    {
+      "additions": 4,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "examples/volumes_v2/VolumeGroup/terraform.tfvars"
+    },
+    {
+      "additions": 10,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "examples/volumes_v2/VolumeGroup/variables.tf"
+    },
+    {
+      "additions": 6,
+      "changeType": "MODIFIED",
+      "deletions": 0,
+      "path": "nutanix/provider/provider.go"
+    },
+    {
+      "additions": 105,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/services/volumesv2/data_source_nutanix_volume_group_category_associations_v2.go"
+    },
+    {
+      "additions": 40,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/services/volumesv2/data_source_nutanix_volume_group_category_associations_v2_test.go"
+    },
+    {
+      "additions": 80,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/services/volumesv2/data_source_nutanix_volume_group_external_iscsi_attachments_v2.go"
+    },
+    {
+      "additions": 40,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/services/volumesv2/data_source_nutanix_volume_group_external_iscsi_attachments_v2_test.go"
+    },
+    {
+      "additions": 87,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/services/volumesv2/data_source_nutanix_volume_group_metadata_v2.go"
+    },
+    {
+      "additions": 40,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/services/volumesv2/data_source_nutanix_volume_group_metadata_v2_test.go"
+    },
+    {
+      "additions": 184,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/services/volumesv2/data_source_nutanix_volume_group_stats_v2.go"
+    },
+    {
+      "additions": 42,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/services/volumesv2/data_source_nutanix_volume_group_stats_v2_test.go"
+    },
+    {
+      "additions": 80,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/services/volumesv2/data_source_nutanix_volume_group_vm_attachments_v2.go"
+    },
+    {
+      "additions": 40,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/services/volumesv2/data_source_nutanix_volume_group_vm_attachments_v2_test.go"
+    },
+    {
+      "additions": 92,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/services/volumesv2/resource_nutanix_volume_group_revert_v2.go"
+    },
+    {
+      "additions": 42,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/services/volumesv2/resource_nutanix_volume_group_revert_v2_test.go"
+    },
+    {
+      "additions": 38,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "website/docs/d/volume_group_category_associations_v2.html.markdown"
+    },
+    {
+      "additions": 36,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "website/docs/d/volume_group_external_iscsi_attachments_v2.html.markdown"
+    },
+    {
+      "additions": 35,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "website/docs/d/volume_group_metadata_v2.html.markdown"
+    },
+    {
+      "additions": 55,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "website/docs/d/volume_group_stats_v2.html.markdown"
+    },
+    {
+      "additions": 36,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "website/docs/d/volume_group_vm_attachments_v2.html.markdown"
+    },
+    {
+      "additions": 27,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "website/docs/r/volume_group_revert_v2.html.markdown"
+    }
+  ],
+  "headRefName": "task/code-gen-r-b7c3d3537818-volumes-VolumeGroup",
+  "labels": [],
+  "number": 1160,
+  "title": "feat(volumes): add VolumeGroup datasources and revert resource",
+  "updatedAt": "2026-05-06T09:19:31Z",
+  "url": "https://github.com/nutanix/terraform-provider-nutanix/pull/1160"
+}
