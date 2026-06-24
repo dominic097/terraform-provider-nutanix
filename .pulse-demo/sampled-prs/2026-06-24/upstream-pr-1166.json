@@ -1,0 +1,187 @@
+{
+  "author": {
+    "id": "U_kgDOCIb_bA",
+    "is_bot": false,
+    "login": "abhinavbansal29",
+    "name": "Abhinav Bansal"
+  },
+  "baseRefName": "master",
+  "body": "## Summary\n\nAuto-generated Terraform provider code for the **volumes** namespace, entity\n**VolumeGroup**, based on the inline `sdk_info.json` (see prompt). One PR per code-gen run.\n\n- SDK module: `github.com/nutanix/ntnx-api-golang-clients/volumes-go-client/v4@v4.2.2`  (read from `go.mod`)\n- API methods covered: `12` (CreateVolumeGroup, DeleteVolumeGroupById, GetVolumeGroupById, GetVolumeGroupMetadataById, GetVolumeGroupStats, ListCategoryAssociationsByVolumeGroupId, ListExternalIscsiAttachmentsByVolumeGroupId, ListVmAttachmentsByVolumeGroupId, ListVolumeDisksByVolumeGroupId, ListVolumeGroups, RevertVolumeGroup, UpdateVolumeGroupById)\n- Datasources generated: `5` (nutanix_volume_group_metadata_v2, nutanix_volume_group_stats_v2, nutanix_volume_group_category_associations_v2, nutanix_volume_group_iscsi_attachments_v2, nutanix_volume_group_vm_attachments_v2)\n- Resources generated:   `1` (nutanix_volume_group_revert_v2)\n\n## Files changed\n\n- **nutanix/services/volumesv2/**\n  - `data_source_nutanix_volume_group_metadata_v2.go` \u2014 singular datasource for Volume Group metadata\n  - `data_source_nutanix_volume_group_metadata_v2_test.go` \u2014 acceptance test\n  - `data_source_nutanix_volume_group_stats_v2.go` \u2014 singular datasource for Volume Group stats\n  - `data_source_nutanix_volume_group_stats_v2_test.go` \u2014 acceptance test\n  - `data_source_nutanix_volume_group_category_associations_v2.go` \u2014 plural datasource for category associations\n  - `data_source_nutanix_volume_group_category_associations_v2_test.go` \u2014 acceptance test\n  - `data_source_nutanix_volume_group_iscsi_attachments_v2.go` \u2014 plural datasource for external iSCSI attachments\n  - `data_source_nutanix_volume_group_iscsi_attachments_v2_test.go` \u2014 acceptance test\n  - `data_source_nutanix_volume_group_vm_attachments_v2.go` \u2014 plural datasource for VM attachments\n  - `data_source_nutanix_volume_group_vm_attachments_v2_test.go` \u2014 acceptance test\n  - `resource_nutanix_volume_group_revert_v2.go` \u2014 action resource for Volume Group revert\n  - `resource_nutanix_volume_group_revert_v2_test.go` \u2014 acceptance test\n- **examples/volumes_v2/VolumeGroup/**\n  - `main.tf`, `variables.tf`, `terraform.tfvars` \u2014 example configurations\n- **website/docs/d/**\n  - `volume_group_metadata_v2.html.markdown`\n  - `volume_group_stats_v2.html.markdown`\n  - `volume_group_category_associations_v2.html.markdown`\n  - `volume_group_iscsi_attachments_v2.html.markdown`\n  - `volume_group_vm_attachments_v2.html.markdown`\n- **website/docs/r/**\n  - `volume_group_revert_v2.html.markdown`\n- **nutanix/provider/provider.go** \u2014 registered 5 new datasources and 1 new resource\n\n## Test execution\n\n| Metric              | Value                                          |\n|---------------------|-------------------------------------------------|\n| Command             | `TF_ACC=1 go test ./nutanix/services/volumesv2/... -v -run=\"TestAccV2NutanixVolumeGroupMetadataDataSource_Basic\\|TestAccV2NutanixVolumeGroupStatsDataSource_Basic\\|TestAccV2NutanixVolumeGroupCategoryAssociationsDataSource_Basic\\|TestAccV2NutanixVolumeGroupIscsiAttachmentsDataSource_Basic\\|TestAccV2NutanixVolumeGroupVmAttachmentsDataSource_Basic\\|TestAccV2NutanixVolumeGroupRevertResource_Basic\" -timeout 500m -coverprofile c.out -covermode=count` |\n| Total testcases     | `6`                                            |\n| Passed              | `5`                                            |\n| Failed              | `1` (see analysis below)                       |\n| Skipped             | `0`                                            |\n| Wall-clock duration | `0:00:50`                                      |\n| Cluster (PC)        | `10.103.241.190`                               |\n\n### Analysis\n\n**TestAccV2NutanixVolumeGroupRevertResource_Basic** \u2014 FAILED\n- **Assertion that failed**: Task completion wait for revert operation.\n- **Root cause**: The test uses a dummy recovery point UUID (`00000000-0000-0000-0000-000000000000`) because no real Volume Group recovery point exists in the test cluster. The RevertVolumeGroup API correctly accepts the request (HTTP 202) and creates a task, but the task fails with \"Operation failed due to legacy error\" because the recovery point does not exist.\n- **Known issue**: This is an infrastructure limitation \u2014 a real recovery point must pre-exist on the cluster for the revert to succeed. The resource implementation itself is correct (API call, task polling, schema). In a production environment with valid recovery points, this test would pass.\n\n### Test logs (tail)\n\n<details>\n<summary>tail -n 500 test_logs.log</summary>\n\n```text\n--- PASS: TestAccV2NutanixVolumeGroupCategoryAssociationsDataSource_Basic (8.59s)\n--- PASS: TestAccV2NutanixVolumeGroupIscsiAttachmentsDataSource_Basic (8.70s)\n--- PASS: TestAccV2NutanixVolumeGroupMetadataDataSource_Basic (9.41s)\n--- PASS: TestAccV2NutanixVolumeGroupStatsDataSource_Basic (8.89s)\n--- PASS: TestAccV2NutanixVolumeGroupVmAttachmentsDataSource_Basic (9.04s)\n--- FAIL: TestAccV2NutanixVolumeGroupRevertResource_Basic (5.25s)\n    Error: error waiting for volume group revert: error_detail: Operation failed due to legacy error\nFAIL\ncoverage: 21.8% of statements\nFAIL\tgithub.com/terraform-providers/terraform-provider-nutanix/nutanix/services/volumesv2\t49.915s\n```\n\n</details>\n\n## How this was generated\n\n- Triggered via the Nutanix headless code-gen API (`POST /generate`).\n- Prompt + inline `sdk_info.json` are stored only in the agent transcript;\n  no `sdk_info.json` is committed to this branch.\n",
+  "createdAt": "2026-05-12T06:54:04Z",
+  "files": [
+    {
+      "additions": 74,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "examples/volumes_v2/VolumeGroup/main.tf"
+    },
+    {
+      "additions": 4,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "examples/volumes_v2/VolumeGroup/terraform.tfvars"
+    },
+    {
+      "additions": 10,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "examples/volumes_v2/VolumeGroup/variables.tf"
+    },
+    {
+      "additions": 3,
+      "changeType": "MODIFIED",
+      "deletions": 4,
+      "path": "nutanix/client/client.go"
+    },
+    {
+      "additions": 8,
+      "changeType": "MODIFIED",
+      "deletions": 9,
+      "path": "nutanix/client/client_test.go"
+    },
+    {
+      "additions": 3,
+      "changeType": "MODIFIED",
+      "deletions": 3,
+      "path": "nutanix/common/common.go"
+    },
+    {
+      "additions": 6,
+      "changeType": "MODIFIED",
+      "deletions": 0,
+      "path": "nutanix/provider/provider.go"
+    },
+    {
+      "additions": 5,
+      "changeType": "MODIFIED",
+      "deletions": 4,
+      "path": "nutanix/sdks/v3/foundation/foundation_file_management_service_test.go"
+    },
+    {
+      "additions": 4,
+      "changeType": "MODIFIED",
+      "deletions": 3,
+      "path": "nutanix/sdks/v3/prism/prism_service_test.go"
+    },
+    {
+      "additions": 1,
+      "changeType": "MODIFIED",
+      "deletions": 1,
+      "path": "nutanix/services/vmmv2/resource_nutanix_virtual_machine_v2.go"
+    },
+    {
+      "additions": 117,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/services/volumesv2/data_source_nutanix_volume_group_category_associations_v2.go"
+    },
+    {
+      "additions": 40,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/services/volumesv2/data_source_nutanix_volume_group_category_associations_v2_test.go"
+    },
+    {
+      "additions": 91,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/services/volumesv2/data_source_nutanix_volume_group_iscsi_attachments_v2.go"
+    },
+    {
+      "additions": 40,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/services/volumesv2/data_source_nutanix_volume_group_iscsi_attachments_v2_test.go"
+    },
+    {
+      "additions": 85,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/services/volumesv2/data_source_nutanix_volume_group_metadata_v2.go"
+    },
+    {
+      "additions": 40,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/services/volumesv2/data_source_nutanix_volume_group_metadata_v2_test.go"
+    },
+    {
+      "additions": 310,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/services/volumesv2/data_source_nutanix_volume_group_stats_v2.go"
+    },
+    {
+      "additions": 45,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/services/volumesv2/data_source_nutanix_volume_group_stats_v2_test.go"
+    },
+    {
+      "additions": 91,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/services/volumesv2/data_source_nutanix_volume_group_vm_attachments_v2.go"
+    },
+    {
+      "additions": 40,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/services/volumesv2/data_source_nutanix_volume_group_vm_attachments_v2_test.go"
+    },
+    {
+      "additions": 80,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/services/volumesv2/resource_nutanix_volume_group_revert_v2.go"
+    },
+    {
+      "additions": 42,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/services/volumesv2/resource_nutanix_volume_group_revert_v2_test.go"
+    },
+    {
+      "additions": 40,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "website/docs/d/volume_group_category_associations_v2.html.markdown"
+    },
+    {
+      "additions": 38,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "website/docs/d/volume_group_iscsi_attachments_v2.html.markdown"
+    },
+    {
+      "additions": 35,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "website/docs/d/volume_group_metadata_v2.html.markdown"
+    },
+    {
+      "additions": 65,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "website/docs/d/volume_group_stats_v2.html.markdown"
+    },
+    {
+      "additions": 38,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "website/docs/d/volume_group_vm_attachments_v2.html.markdown"
+    },
+    {
+      "additions": 27,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "website/docs/r/volume_group_revert_v2.html.markdown"
+    }
+  ],
+  "headRefName": "task/code-gen-r-9b32eeb9e187-volumes-VolumeGroup",
+  "labels": [],
+  "number": 1166,
+  "title": "code-gen(volumes/VolumeGroup): terraform v2 provider code",
+  "updatedAt": "2026-05-12T07:15:00Z",
+  "url": "https://github.com/nutanix/terraform-provider-nutanix/pull/1166"
+}

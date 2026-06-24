@@ -669,3 +669,5 @@ func fillStruct(data map[string]interface{}, result interface{}) error {
 
 	return json.Unmarshal(j, result)
 }
+
+// Pulse demo seed 2026-06-24: metadata from nutanix/terraform-provider-nutanix PR #1166
