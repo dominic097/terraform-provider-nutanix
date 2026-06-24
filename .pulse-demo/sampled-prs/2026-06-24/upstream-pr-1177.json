@@ -1,0 +1,151 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjUyNjcxNzI4",
+    "is_bot": false,
+    "login": "GullapalliAkhil",
+    "name": "Gullapalli Akhil Sai"
+  },
+  "baseRefName": "task/sdk-changes-for-all-modules",
+  "body": "## Summary\n- Add `nutanix_directory_server_config_v2` resource with full CRUD operations (create, read, update, delete) and import support\n- Add `nutanix_directory_server_config_v2` (singular) and `nutanix_directory_server_configs_v2` (plural) datasources for reading directory server configurations\n- Add `nutanix_category_mapping_v2` (singular) and `nutanix_category_mappings_v2` (plural) datasources for reading category mappings\n- Extend microseg SDK client with `DirectoryServerConfigsAPIInstance`\n- Include schema definitions, expand/flatten helpers, acceptance tests, examples, and documentation\n\n## Test plan\n- [ ] Run `go build ./...` to verify compilation (verified locally)\n- [ ] Run `go vet ./nutanix/services/microsegv2/...` to verify code quality (verified locally)\n- [ ] Run acceptance tests with `TF_ACC=1 go test ./nutanix/services/microsegv2/... -v -run TestAccV2NutanixDirectoryServerConfig`\n- [ ] Verify resource creation with a valid directory service reference\n- [ ] Verify resource update (e.g., toggling `is_default_category_enabled`)\n- [ ] Verify resource import via `terraform import`\n- [ ] Verify singular and plural datasources return expected data\n- [ ] Verify category mapping datasources return expected data\n\n\nMade with [Cursor](https://cursor.com)",
+  "createdAt": "2026-06-01T13:12:37Z",
+  "files": [
+    {
+      "additions": 42,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "examples/directory_server_config_v2/main.tf"
+    },
+    {
+      "additions": 4,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "examples/directory_server_config_v2/terraform.tfvars"
+    },
+    {
+      "additions": 17,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "examples/directory_server_config_v2/variables.tf"
+    },
+    {
+      "additions": 6,
+      "changeType": "MODIFIED",
+      "deletions": 0,
+      "path": "nutanix/provider/provider.go"
+    },
+    {
+      "additions": 4,
+      "changeType": "MODIFIED",
+      "deletions": 2,
+      "path": "nutanix/sdks/v4/iam/iam.go"
+    },
+    {
+      "additions": 10,
+      "changeType": "MODIFIED",
+      "deletions": 8,
+      "path": "nutanix/sdks/v4/microseg/microseg.go"
+    },
+    {
+      "additions": 90,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/services/microsegv2/data_source_nutanix_category_mapping_v2.go"
+    },
+    {
+      "additions": 126,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/services/microsegv2/data_source_nutanix_category_mappings_v2.go"
+    },
+    {
+      "additions": 98,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/services/microsegv2/data_source_nutanix_directory_server_config_v2.go"
+    },
+    {
+      "additions": 103,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/services/microsegv2/data_source_nutanix_directory_server_configs_v2.go"
+    },
+    {
+      "additions": 2,
+      "changeType": "MODIFIED",
+      "deletions": 2,
+      "path": "nutanix/services/microsegv2/data_source_nutanix_entity_group_v2.go"
+    },
+    {
+      "additions": 1,
+      "changeType": "MODIFIED",
+      "deletions": 1,
+      "path": "nutanix/services/microsegv2/data_source_nutanix_entity_groups_v2.go"
+    },
+    {
+      "additions": 247,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/services/microsegv2/directory_server_config_helper.go"
+    },
+    {
+      "additions": 218,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/services/microsegv2/directory_server_config_schema.go"
+    },
+    {
+      "additions": 296,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/services/microsegv2/resource_nutanix_directory_server_config_v2.go"
+    },
+    {
+      "additions": 203,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/services/microsegv2/resource_nutanix_directory_server_config_v2_test.go"
+    },
+    {
+      "additions": 3,
+      "changeType": "MODIFIED",
+      "deletions": 9,
+      "path": "nutanix/services/microsegv2/resource_nutanix_entity_group_v2.go"
+    },
+    {
+      "additions": 41,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "website/docs/d/category_mapping_v2.html.markdown"
+    },
+    {
+      "additions": 41,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "website/docs/d/category_mappings_v2.html.markdown"
+    },
+    {
+      "additions": 50,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "website/docs/d/directory_server_config_v2.html.markdown"
+    },
+    {
+      "additions": 38,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "website/docs/d/directory_server_configs_v2.html.markdown"
+    },
+    {
+      "additions": 67,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "website/docs/r/directory_server_config_v2.html.markdown"
+    }
+  ],
+  "headRefName": "task/code-gen-r-cf30be469d2a-microseg-DirectoryServerConfig",
+  "labels": [],
+  "number": 1177,
+  "title": "feat: add DirectoryServerConfig resource and datasources for microseg",
+  "updatedAt": "2026-06-01T13:12:37Z",
+  "url": "https://github.com/nutanix/terraform-provider-nutanix/pull/1177"
+}
