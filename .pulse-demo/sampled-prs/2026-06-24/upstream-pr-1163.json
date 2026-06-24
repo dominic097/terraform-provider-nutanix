@@ -1,0 +1,121 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjUyNjcxNzI4",
+    "is_bot": false,
+    "login": "GullapalliAkhil",
+    "name": "Gullapalli Akhil Sai"
+  },
+  "baseRefName": "master",
+  "body": "## Summary\n\nAuto-generated Terraform provider code for the **monitoring** namespace, entity\n**event**, based on the inline `sdk_info.json` (see prompt). One PR per code-gen run.\n\n- SDK module: `github.com/nutanix/ntnx-api-golang-clients/monitoring-go-client/v4@v4.2.2`  (read from `go.mod`)\n- API methods covered: `2` (GetEventById, ListEvents)\n- Datasources generated: `2` (nutanix_event_v2, nutanix_events_v2)\n- Resources generated:   `0` (no Create/Update/Delete methods available for events)\n\n## Files changed\n\n- **nutanix/sdks/v4/monitoring/**\n  - `monitoring.go` \u2014 SDK client wrapper for EventsServiceApi\n\n- **nutanix/**\n  - `config.go` \u2014 Added MonitoringAPI client field and initialization\n\n- **nutanix/provider/**\n  - `provider.go` \u2014 Registered nutanix_event_v2 and nutanix_events_v2 datasources\n\n- **nutanix/services/monitoringv2/**\n  - `data_source_nutanix_event_v2.go` \u2014 Singular datasource (GetEventById)\n  - `data_source_nutanix_events_v2.go` \u2014 Plural datasource (ListEvents)\n  - `helpers.go` \u2014 Schema helpers and flatten functions\n  - `data_source_nutanix_event_v2_test.go` \u2014 Acceptance tests for singular datasource\n  - `data_source_nutanix_events_v2_test.go` \u2014 Acceptance tests for plural datasource\n  - `helper_test.go` \u2014 Test helper functions\n  - `main_test.go` \u2014 Test configuration loader\n\n- **examples/monitoring_v2/event/**\n  - `main.tf` \u2014 Example usage of event datasources\n  - `variables.tf` \u2014 Variable declarations\n  - `terraform.tfvars` \u2014 Placeholder values\n\n- **website/docs/d/**\n  - `event_v2.html.markdown` \u2014 Documentation for singular event datasource\n  - `events_v2.html.markdown` \u2014 Documentation for plural events datasource\n\n- **go.mod / go.sum** \u2014 Added monitoring-go-client/v4 v4.2.2 dependency\n\n## Test execution\n\n| Metric              | Value                                          |\n|---------------------|------------------------------------------------|\n| Command             | `TF_ACC=1 go test ./nutanix/services/monitoringv2 -v \"-run=TestAccV2Nutanix\" -timeout 500m -coverprofile \"$ARTIFACTS/c.out\" -covermode=count` |\n| Total testcases     | `4`                                            |\n| Passed              | `4`                                            |\n| Failed              | `0`                                            |\n| Skipped             | `0`                                            |\n| Wall-clock duration | `0:03:05` (185s total across 2 runs)           |\n| Cluster (PC)        | `10.44.76.91`                                  |\n\n### Analysis\n\nAll 4 test cases passed on the first attempt:\n\n1. **TestAccV2NutanixEventDatasource_Basic** (36.19s) \u2014 Lists events with limit=1, then fetches the first event by ext_id. Validates ext_id, event_type, creation_time, cluster_uuid, links, affected_entities, classifications, parameters, and source_entity are set.\n2. **TestAccV2NutanixEventsDatasource_Basic** (36.04s) \u2014 Lists all events without filters. Validates events list has at least 1 entry.\n3. **TestAccV2NutanixEventsDatasource_WithLimit** (31.59s) \u2014 Lists events with limit=1. Validates all event attributes are populated for the first event.\n4. **TestAccV2NutanixEventsDatasource_WithInvalidFilter** (34.77s) \u2014 Filters by nonexistent event type. Validates empty result set (events.# = 0).\n\nNo failures. Coverage: 72.1% of statements.\n\n### Test logs (tail)\n\n<details>\n<summary>tail -n 500 test_logs.log</summary>\n\n```text\n2026/05/08 13:09:08 Do some crazy stuff before tests!\n=== RUN   TestAccV2NutanixEventDatasource_Basic\n--- PASS: TestAccV2NutanixEventDatasource_Basic (44.92s)\n=== RUN   TestAccV2NutanixEventsDatasource_Basic\n--- PASS: TestAccV2NutanixEventsDatasource_Basic (36.04s)\n=== RUN   TestAccV2NutanixEventsDatasource_WithLimit\n--- PASS: TestAccV2NutanixEventsDatasource_WithLimit (31.59s)\n=== RUN   TestAccV2NutanixEventsDatasource_WithInvalidFilter\n--- PASS: TestAccV2NutanixEventsDatasource_WithInvalidFilter (34.77s)\nPASS\ncoverage: 72.1% of statements\nok  \tgithub.com/terraform-providers/terraform-provider-nutanix/nutanix/services/monitoringv2\t148.068s\n=== RUN   TestAccV2NutanixEventDatasource_Basic\n--- PASS: TestAccV2NutanixEventDatasource_Basic (36.19s)\nPASS\ncoverage: 68.6% of statements\nok  \tgithub.com/terraform-providers/terraform-provider-nutanix/nutanix/services/monitoringv2\t36.982s\n```\n\n</details>\n\n## How this was generated\n\n- Triggered via the Nutanix headless code-gen API (`POST /generate`).\n- Prompt + inline `sdk_info.json` are stored only in the agent transcript;\n  no `sdk_info.json` is committed to this branch.\n",
+  "createdAt": "2026-05-08T07:45:12Z",
+  "files": [
+    {
+      "additions": 27,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "examples/monitoring_v2/event/main.tf"
+    },
+    {
+      "additions": 4,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "examples/monitoring_v2/event/terraform.tfvars"
+    },
+    {
+      "additions": 10,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "examples/monitoring_v2/event/variables.tf"
+    },
+    {
+      "additions": 1,
+      "changeType": "MODIFIED",
+      "deletions": 0,
+      "path": "go.mod"
+    },
+    {
+      "additions": 2,
+      "changeType": "MODIFIED",
+      "deletions": 0,
+      "path": "go.sum"
+    },
+    {
+      "additions": 7,
+      "changeType": "MODIFIED",
+      "deletions": 0,
+      "path": "nutanix/config.go"
+    },
+    {
+      "additions": 3,
+      "changeType": "MODIFIED",
+      "deletions": 0,
+      "path": "nutanix/provider/provider.go"
+    },
+    {
+      "additions": 31,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/sdks/v4/monitoring/monitoring.go"
+    },
+    {
+      "additions": 167,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/services/monitoringv2/data_source_nutanix_event_v2.go"
+    },
+    {
+      "additions": 46,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/services/monitoringv2/data_source_nutanix_event_v2_test.go"
+    },
+    {
+      "additions": 140,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/services/monitoringv2/data_source_nutanix_events_v2.go"
+    },
+    {
+      "additions": 88,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/services/monitoringv2/data_source_nutanix_events_v2_test.go"
+    },
+    {
+      "additions": 61,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/services/monitoringv2/helper_test.go"
+    },
+    {
+      "additions": 384,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/services/monitoringv2/helpers.go"
+    },
+    {
+      "additions": 41,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "nutanix/services/monitoringv2/main_test.go"
+    },
+    {
+      "additions": 104,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "website/docs/d/event_v2.html.markdown"
+    },
+    {
+      "additions": 124,
+      "changeType": "ADDED",
+      "deletions": 0,
+      "path": "website/docs/d/events_v2.html.markdown"
+    }
+  ],
+  "headRefName": "task/code-gen-r-7197904bb15c-monitoring-event",
+  "labels": [],
+  "number": 1163,
+  "title": "code-gen(monitoring/event): terraform v2 provider code",
+  "updatedAt": "2026-05-08T07:45:12Z",
+  "url": "https://github.com/nutanix/terraform-provider-nutanix/pull/1163"
+}
